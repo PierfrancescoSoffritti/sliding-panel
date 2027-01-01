@@ -39,9 +39,11 @@ class AdvancedExampleActivity : AppCompatActivity() {
     }
 
     override fun onBackPressed() {
-        if(sliding_panel.state == PanelState.EXPANDED)
+        if (sliding_panel.state == PanelState.EXPANDED) {
+            supportActionBar?.show()
             sliding_panel.slideTo(PanelState.COLLAPSED)
-        else
+        } else {
             super.onBackPressed()
+        }
     }
 }
